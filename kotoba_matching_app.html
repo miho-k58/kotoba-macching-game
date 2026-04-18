@@ -1,0 +1,278 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#W{font-family:'Hiragino Maru Gothic ProN','BIZ UDPGothic',sans-serif;min-height:600px;border-radius:16px;overflow:hidden;position:relative;background:var(--color-background-secondary)}
+.sc{display:none;flex-direction:column;align-items:center;padding:16px;min-height:600px;gap:13px;animation:sIn .25s ease}
+.sc.on{display:flex}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes wag{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes bop{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@keyframes cfx{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(650px) rotate(720deg);opacity:0}}
+
+/* GENRE */
+.pg-title{font-size:22px;font-weight:500;color:var(--color-text-primary);text-align:center;margin-top:4px}
+.pg-sub{font-size:15px;color:var(--color-text-secondary);text-align:center}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.gbtn{border-radius:20px;border:3px solid;padding:20px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;font-family:inherit;transition:transform .1s;-webkit-tap-highlight-color:transparent}
+.gbtn:active{transform:scale(.95)}
+.gico{font-size:52px;line-height:1}
+.glbl{font-size:18px;font-weight:700}
+
+/* LEVEL */
+.back-btn{align-self:flex-start;background:none;border:1.5px solid var(--color-border-secondary);border-radius:99px;padding:6px 16px;font-size:14px;color:var(--color-text-secondary);cursor:pointer;font-family:inherit}
+.gbadge{display:flex;align-items:center;gap:10px;background:var(--color-background-primary);border-radius:14px;border:1.5px solid var(--color-border-tertiary);padding:10px 18px;width:100%}
+.gbi{font-size:36px}.gbn{font-size:20px;font-weight:700}
+.swrap{display:flex;flex-direction:column;gap:10px;width:100%}
+.scard{background:var(--color-background-primary);border:2.5px solid var(--color-border-tertiary);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;font-family:inherit;width:100%;transition:transform .1s;-webkit-tap-highlight-color:transparent;text-align:left}
+.scard:active{transform:scale(.98)}
+.scard.locked{opacity:.38;pointer-events:none}
+.scard.done{border-color:#4ADE80}
+.scard.avail{border-color:#60A5FA}
+.snum{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
+.lv1 .snum{background:#FEF9C4;color:#78350F}
+.lv2 .snum{background:#DBEAFE;color:#1E3A5F}
+.lv3 .snum{background:#FCE7F3;color:#831843}
+.sinfo{flex:1}
+.sname{font-size:17px;font-weight:700;color:var(--color-text-primary)}
+.sdesc{font-size:13px;color:var(--color-text-secondary);margin-top:2px}
+.sst{font-size:18px}
+
+/* GAME */
+.ghd{width:100%;display:flex;align-items:center;gap:8px}
+.scbx{background:var(--color-background-primary);border:2px solid #FCD34D;border-radius:20px;padding:5px 14px;font-size:15px;font-weight:700;color:#92400E;white-space:nowrap}
+.pbw{flex:1}
+.pb{height:12px;background:var(--color-background-tertiary);border-radius:99px;overflow:hidden}
+.pf{height:100%;background:#4ADE80;border-radius:99px;transition:width .3s}
+.lvb{font-size:13px;color:var(--color-text-secondary);white-space:nowrap;background:var(--color-background-primary);border-radius:99px;padding:4px 10px;border:1px solid var(--color-border-tertiary)}
+.instr{font-size:15px;font-weight:700;color:var(--color-text-primary);background:var(--color-background-primary);border:1.5px solid var(--color-border-tertiary);border-radius:12px;padding:8px 14px;width:100%;text-align:center}
+.marea{display:flex;gap:10px;width:100%}
+.mcol{flex:1;display:flex;flex-direction:column;gap:8px}
+.mclbl{text-align:center;font-size:12px;font-weight:500;color:var(--color-text-secondary)}
+.mc{background:var(--color-background-primary);border:3px solid var(--color-border-tertiary);border-radius:16px;min-height:78px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.mc:active{transform:scale(.95)}
+.mc.pic{font-size:44px}
+.mc.word{font-size:19px;font-weight:700;color:var(--color-text-primary);letter-spacing:2px;padding:4px}
+.mc.sel{border-color:#60A5FA;background:#EFF6FF;transform:scale(1.04)}
+.mc.hit{border-color:#4ADE80!important;background:#F0FFF4;pointer-events:none;animation:pop .3s}
+.mc.miss{animation:wag .4s;border-color:#F87171!important}
+.gfb{font-size:20px;font-weight:700;min-height:28px;text-align:center}
+.gfb.ok{color:#16A34A}.gfb.ng{color:#DC2626}
+
+/* CLEAR */
+.clrw{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 0;animation:sIn .5s;width:100%}
+.clre{font-size:68px;animation:bop .7s infinite alternate}
+.clrt{font-size:24px;font-weight:700;color:var(--color-text-primary);text-align:center}
+.clrs{font-size:40px;letter-spacing:8px}
+.clrsc{font-size:17px;color:var(--color-text-secondary);line-height:1.9;text-align:center}
+.clrbtns{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:4px}
+.btnG{background:#4ADE80;border:none;border-radius:99px;padding:14px;font-size:20px;font-weight:700;color:#14532D;cursor:pointer;font-family:inherit;width:100%}
+.btnW{background:var(--color-background-primary);border:2px solid var(--color-border-secondary);border-radius:99px;padding:11px;font-size:17px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;font-family:inherit;width:100%}
+.cp{position:absolute;width:10px;height:10px;border-radius:2px;animation:cfx linear forwards;pointer-events:none}
+</style>
+
+<div id="W">
+<!-- GENRE -->
+<div id="s-g" class="sc on">
+  <div class="pg-title">&#127979; ことばゲーム</div>
+  <div class="pg-sub">すきなジャンルをえらぼう！</div>
+  <div class="ggrid">
+    <button class="gbtn" style="background:#FFFDE7;border-color:#FCD34D;color:#78350F" onclick="pickGenre('food')">
+      <span class="gico">&#127822;</span><span class="glbl">たべもの</span>
+    </button>
+    <button class="gbtn" style="background:#F0FDF4;border-color:#4ADE80;color:#166534" onclick="pickGenre('animal')">
+      <span class="gico">&#128054;</span><span class="glbl">どうぶつ</span>
+    </button>
+    <button class="gbtn" style="background:#EFF6FF;border-color:#93C5FD;color:#1E3A5F" onclick="pickGenre('stationary')">
+      <span class="gico">&#128221;</span><span class="glbl">ぶんぼうぐ</span>
+    </button>
+    <button class="gbtn" style="background:#FDF4FF;border-color:#C084FC;color:#581C87" onclick="pickGenre('body')">
+      <span class="gico">&#128522;</span><span class="glbl">ひとのからだ</span>
+    </button>
+  </div>
+</div>
+
+<!-- LEVEL -->
+<div id="s-l" class="sc">
+  <button class="back-btn" onclick="show('s-g')">&#8592; もどる</button>
+  <div id="gbadge" class="gbadge"></div>
+  <div class="pg-sub">レベルをえらぼう！</div>
+  <div class="swrap" id="swrap"></div>
+</div>
+
+<!-- GAME -->
+<div id="s-gm" class="sc">
+  <div class="ghd">
+    <div class="scbx">&#11088; <span id="gscore">0</span></div>
+    <div class="pbw"><div class="pb"><div class="pf" id="pf" style="width:0%"></div></div></div>
+    <div class="lvb" id="lvb">Lv1</div>
+  </div>
+  <div class="instr" id="instr"></div>
+  <div class="marea">
+    <div class="mcol"><div class="mclbl">え</div><div id="pcol" style="display:flex;flex-direction:column;gap:8px"></div></div>
+    <div class="mcol"><div class="mclbl" id="rlbl">え</div><div id="acol" style="display:flex;flex-direction:column;gap:8px"></div></div>
+  </div>
+  <div class="gfb" id="gfb"></div>
+</div>
+
+<!-- CLEAR -->
+<div id="s-c" class="sc">
+  <div id="clrcnt"></div>
+</div>
+</div>
+
+<script>
+const D={
+  food:{
+    label:'たべもの',icon:'&#127822;',color:'#78350F',
+    i2:[{e:'&#127838;',n:'パン'},{e:'&#129385;',n:'にく'},{e:'&#129364;',n:'いも'},{e:'&#129424;',n:'えび'},{e:'&#128025;',n:'たこ'},{e:'&#127843;',n:'すし'}],
+    i3:[{e:'&#127822;',n:'りんご'},{e:'&#127820;',n:'バナナ'},{e:'&#127827;',n:'いちご'},{e:'&#127818;',n:'みかん'},{e:'&#127815;',n:'ぶどう'},{e:'&#127874;',n:'ケーキ'}]
+  },
+  animal:{
+    label:'どうぶつ',icon:'&#128054;',color:'#166534',
+    i2:[{e:'&#128021;',n:'いぬ'},{e:'&#128008;',n:'ねこ'},{e:'&#128059;',n:'くま'},{e:'&#128004;',n:'うし'},{e:'&#128052;',n:'うま'},{e:'&#128055;',n:'ぶた'}],
+    i3:[{e:'&#128048;',n:'うさぎ'},{e:'&#128031;',n:'さかな'},{e:'&#129418;',n:'きつね'},{e:'&#128036;',n:'ひよこ'},{e:'&#128056;',n:'かえる'},{e:'&#129437;',n:'たぬき'}]
+  },
+  stationary:{
+    label:'ぶんぼうぐ',icon:'&#128221;',color:'#1E3A5F',
+    i2:[{e:'&#128394;',n:'ペン'},{e:'&#128396;',n:'ふで'},{e:'&#128230;',n:'はこ'},{e:'&#128196;',n:'かみ'},{e:'&#128218;',n:'ほん'}],
+    i3:[{e:'&#9986;',n:'はさみ'},{e:'&#128211;',n:'ノート'},{e:'&#127872;',n:'テープ'},{e:'&#127890;',n:'かばん'},{e:'&#128214;',n:'えほん'}]
+  },
+  body:{
+    label:'ひとのからだ',icon:'&#128522;',color:'#581C87',
+    i2:[{e:'&#128067;',n:'はな'},{e:'&#128068;',n:'くち'},{e:'&#128066;',n:'みみ'},{e:'&#128522;',n:'かお'},{e:'&#129461;',n:'あし'}],
+    i3:[{e:'&#128483;',n:'あたま'},{e:'&#129320;',n:'まゆげ'},{e:'&#129300;',n:'ひたい'},{e:'&#127939;',n:'せなか'},{e:'&#129306;',n:'てくび'}]
+  }
+};
+
+let cGenre=null,cLevel=null,selPic=null,matchedCnt=0,lkd=false,rScore=0,rItems=[];
+const done={food:{1:false,2:false,3:false},animal:{1:false,2:false,3:false},stationary:{1:false,2:false,3:false},body:{1:false,2:false,3:false}};
+
+function shuffle(a){let r=[...a];for(let i=r.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function show(id){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+
+function pickGenre(g){
+  cGenre=g;
+  const gd=D[g];
+  document.getElementById('gbadge').innerHTML=`<span class="gbi">${gd.icon}</span><span class="gbn" style="color:${gd.color}">${gd.label}</span>`;
+  renderLevels();
+  show('s-l');
+}
+
+function renderLevels(){
+  const cl=done[cGenre];
+  const steps=[
+    {lv:1,cls:'lv1',name:'イラストマッチング',desc:'おなじ え を むすびつけよう！'},
+    {lv:2,cls:'lv2',name:'２もじのなまえ',desc:'え と ２もじのことば を むすびつけよう！'},
+    {lv:3,cls:'lv3',name:'３もじのなまえ',desc:'え と ３もじのことば を むすびつけよう！'},
+  ];
+  document.getElementById('swrap').innerHTML=steps.map(s=>{
+    const isDone=cl[s.lv];
+    const isAvail=s.lv===1||cl[s.lv-1];
+    let cname='scard '+s.cls+(isDone?' done':isAvail?' avail':' locked');
+    const icon=isDone?'&#9989;':isAvail?'&#9654;':'&#128274;';
+    return `<button class="${cname}" onclick="startLevel(${s.lv})">
+      <div class="snum">${s.lv}</div>
+      <div class="sinfo"><div class="sname">${s.name}</div><div class="sdesc">${s.desc}</div></div>
+      <span class="sst">${icon}</span>
+    </button>`;
+  }).join('');
+}
+
+function startLevel(lv){
+  cLevel=lv; selPic=null; matchedCnt=0; lkd=false; rScore=0;
+  const gd=D[cGenre];
+  rItems=shuffle(lv<=2?gd.i2:gd.i3).slice(0,4);
+  document.getElementById('gscore').textContent=0;
+  document.getElementById('pf').style.width='0%';
+  document.getElementById('gfb').textContent='';
+  document.getElementById('gfb').className='gfb';
+  document.getElementById('lvb').textContent='Lv'+lv;
+  document.getElementById('instr').innerHTML=lv===1?'&#128072; おなじ え を むすびつけよう！':'&#128072; え と なまえ を むすびつけよう！';
+  document.getElementById('rlbl').textContent=lv===1?'え':'なまえ';
+  renderCards();
+  show('s-gm');
+}
+
+function renderCards(){
+  const pc=document.getElementById('pcol'), ac=document.getElementById('acol');
+  pc.innerHTML=''; ac.innerHTML='';
+  selPic=null;
+  shuffle(rItems).forEach(item=>{
+    const c=document.createElement('div');
+    c.className='mc pic'; c.innerHTML=item.e; c.dataset.k=item.n;
+    c.onclick=()=>tapPic(c,item.n); pc.appendChild(c);
+  });
+  shuffle(rItems).forEach(item=>{
+    const c=document.createElement('div');
+    if(cLevel===1){c.className='mc pic';c.innerHTML=item.e;}
+    else{c.className='mc word';c.textContent=item.n;}
+    c.dataset.k=item.n;
+    c.onclick=()=>tapAns(c,item.n); ac.appendChild(c);
+  });
+}
+
+function tapPic(el,key){
+  if(lkd||el.classList.contains('hit'))return;
+  document.querySelectorAll('#pcol .mc.sel').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel'); selPic={el,key};
+  document.getElementById('gfb').textContent='';
+}
+
+function tapAns(el,key){
+  if(lkd||!selPic||el.classList.contains('hit'))return;
+  lkd=true;
+  const fb=document.getElementById('gfb');
+  if(selPic.key===key){
+    selPic.el.classList.remove('sel'); selPic.el.classList.add('hit');
+    el.classList.add('hit');
+    rScore+=10; matchedCnt++;
+    document.getElementById('gscore').textContent=rScore;
+    document.getElementById('pf').style.width=(matchedCnt/rItems.length*100)+'%';
+    fb.innerHTML='&#127881; せいかい！'; fb.className='gfb ok';
+    selPic=null; lkd=false;
+    if(matchedCnt===rItems.length){done[cGenre][cLevel]=true;setTimeout(showClear,700);}
+    else setTimeout(()=>{fb.textContent='';},600);
+  } else {
+    selPic.el.classList.add('miss'); el.classList.add('miss');
+    fb.innerHTML='&#128533; もういちど！'; fb.className='gfb ng';
+    setTimeout(()=>{
+      selPic.el.classList.remove('miss','sel'); el.classList.remove('miss');
+      fb.textContent=''; selPic=null; lkd=false;
+    },900);
+  }
+}
+
+function showClear(){
+  const pct=Math.round(rScore/(rItems.length*10)*100);
+  const stars=pct===100?'&#11088;&#11088;&#11088;':pct>=70?'&#11088;&#11088;':'&#11088;';
+  const msg=pct===100?'かんぺき！すごいね！':pct>=70?'よくできました！':'またちょうせんしてね！';
+  const nxtLv=cLevel+1;
+  const nxtBtn=cLevel<3
+    ?`<button class="btnG" onclick="startLevel(${nxtLv})">&#9654; Lv${nxtLv} に ちょうせん！</button>`
+    :`<button class="btnG" onclick="pickGenre('${cGenre}')">&#127881; レベルえらびへ</button>`;
+  document.getElementById('clrcnt').innerHTML=`
+    <div class="clrw">
+      <div class="clre">&#127881;</div>
+      <div class="clrt">${msg}</div>
+      <div class="clrs">${stars}</div>
+      <div class="clrsc">スコア：${rScore}てん（${pct}%せいかい）</div>
+      <div class="clrbtns">
+        ${nxtBtn}
+        <button class="btnW" onclick="startLevel(${cLevel})">&#8635; もういちど</button>
+        <button class="btnW" onclick="show('s-g')">&#127968; ジャンルへもどる</button>
+      </div>
+    </div>`;
+  show('s-c'); confetti();
+}
+
+function confetti(){
+  const cols=['#FCA5A5','#86EFAC','#93C5FD','#FDE68A','#D8B4FE'];
+  for(let i=0;i<30;i++){
+    const el=document.createElement('div'); el.className='cp';
+    el.style.cssText=`left:${Math.random()*100}%;top:-20px;background:${cols[i%5]};animation-duration:${1.2+Math.random()*1.4}s;animation-delay:${Math.random()*0.5}s`;
+    document.getElementById('W').appendChild(el);
+    setTimeout(()=>el.remove(),3500);
+  }
+}
+</script>
